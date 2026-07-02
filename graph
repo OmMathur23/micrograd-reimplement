@@ -1,0 +1,92 @@
+digraph neural_net {
+	graph [bgcolor="#1a1a2e" fontcolor="#ffffff" fontname="Helvetica Neue" fontsize=13 nodesep=0.6 pad=0.4 rankdir=LR ranksep=1.4 splines=line]
+	node [fixedsize=true fontname="Helvetica Neue" fontsize=10 height=0.65 shape=circle style=filled width=0.65]
+	edge [arrowsize=0.5 color="#e94560" fontcolor="#ffffff" fontname="Helvetica Neue" fontsize=8 penwidth=0.8]
+	x_0 [label="x₀" color="#2ec4b6" fillcolor="#065a60" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	x_1 [label="x₁" color="#2ec4b6" fillcolor="#065a60" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	x_2 [label="x₂" color="#2ec4b6" fillcolor="#065a60" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	subgraph cluster_input {
+		color="#2ec4b6" fillcolor="#16213e" fontcolor="#2ec4b6" fontname="Helvetica Neue" fontsize=11 label=input penwidth=1.0 style="filled,rounded"
+		rank=same
+	}
+	n_0_0 [label="σ
++0.96" color="#e94560" fillcolor="#0f3460" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_0_0 [label=-0.40 color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_0_0 -> n_0_0 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	n_0_1 [label="σ
++0.99" color="#e94560" fillcolor="#0f3460" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_0_1 [label="+0.50" color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_0_1 -> n_0_1 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	n_0_2 [label="σ
+-0.37" color="#e94560" fillcolor="#0f3460" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_0_2 [label="+0.60" color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_0_2 -> n_0_2 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	n_0_3 [label="σ
++0.99" color="#e94560" fillcolor="#0f3460" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_0_3 [label=-0.90 color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_0_3 -> n_0_3 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	subgraph cluster_layer_0 {
+		color="#e94560" fillcolor="#16213e" fontcolor="#e94560" fontname="Helvetica Neue" fontsize=11 label="layer 1" penwidth=1.0 style="filled,rounded"
+		rank=same
+	}
+	n_1_0 [label="σ
++0.96" color="#e94560" fillcolor="#0f3460" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_1_0 [label="+0.17" color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_1_0 -> n_1_0 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	n_1_1 [label="σ
++0.87" color="#e94560" fillcolor="#0f3460" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_1_1 [label="+0.49" color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_1_1 -> n_1_1 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	n_1_2 [label="σ
++0.99" color="#e94560" fillcolor="#0f3460" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_1_2 [label="+0.86" color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_1_2 -> n_1_2 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	n_1_3 [label="σ
++0.65" color="#e94560" fillcolor="#0f3460" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_1_3 [label="+0.49" color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_1_3 -> n_1_3 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	subgraph cluster_layer_1 {
+		color="#e94560" fillcolor="#16213e" fontcolor="#e94560" fontname="Helvetica Neue" fontsize=11 label="layer 2" penwidth=1.0 style="filled,rounded"
+		rank=same
+	}
+	n_2_0 [label="σ
++0.87" color="#f4a261" fillcolor="#7b2d00" fixedsize=true fontcolor="#ffffff" height=0.65 penwidth=1.5 shape=circle width=0.65]
+	b_2_0 [label="+0.80" color="#a855f7" fillcolor="#533483" fixedsize=true fontcolor="#ffffff" height=0.55 penwidth=1.0 shape=circle width=0.55]
+	b_2_0 -> n_2_0 [arrowsize=0.3 color="#a855f7" penwidth=0.6 style=dashed]
+	subgraph cluster_layer_2 {
+		color="#f4a261" fillcolor="#16213e" fontcolor="#f4a261" fontname="Helvetica Neue" fontsize=11 label=output penwidth=1.0 style="filled,rounded"
+		rank=same
+	}
+	x_0 -> n_0_0 [label="+0.46" color="#2ec4b6" penwidth=0.92]
+	x_1 -> n_0_0 [label="+0.53" color="#2ec4b6" penwidth=1.06]
+	x_2 -> n_0_0 [label=-0.55 color="#e94560" penwidth=1.1]
+	x_0 -> n_0_1 [label=-0.22 color="#e94560" penwidth=0.44]
+	x_1 -> n_0_1 [label="+0.29" color="#2ec4b6" penwidth=0.58]
+	x_2 -> n_0_1 [label=-0.41 color="#e94560" penwidth=0.81]
+	x_0 -> n_0_2 [label=-0.10 color="#444466" penwidth=0.4]
+	x_1 -> n_0_2 [label="+0.61" color="#2ec4b6" penwidth=1.22]
+	x_2 -> n_0_2 [label="+0.27" color="#2ec4b6" penwidth=0.54]
+	x_0 -> n_0_3 [label="+0.85" color="#2ec4b6" penwidth=1.7]
+	x_1 -> n_0_3 [label="+0.88" color="#2ec4b6" penwidth=1.76]
+	x_2 -> n_0_3 [label="+0.61" color="#2ec4b6" penwidth=1.22]
+	n_0_0 -> n_1_0 [label="+0.75" color="#2ec4b6" penwidth=1.49]
+	n_0_0 -> n_1_1 [label="+0.16" color="#2ec4b6" penwidth=0.4]
+	n_0_0 -> n_1_2 [label="+0.00" color="#444466" penwidth=0.4]
+	n_0_0 -> n_1_3 [label="+0.34" color="#2ec4b6" penwidth=0.67]
+	n_0_1 -> n_1_0 [label=-0.80 color="#e94560" penwidth=1.6]
+	n_0_1 -> n_1_1 [label="+0.89" color="#2ec4b6" penwidth=1.78]
+	n_0_1 -> n_1_2 [label="+0.78" color="#2ec4b6" penwidth=1.57]
+	n_0_1 -> n_1_3 [label=-0.33 color="#e94560" penwidth=0.67]
+	n_0_2 -> n_1_0 [label=-0.33 color="#e94560" penwidth=0.67]
+	n_0_2 -> n_1_1 [label="+0.76" color="#2ec4b6" penwidth=1.51]
+	n_0_2 -> n_1_2 [label="+0.76" color="#2ec4b6" penwidth=1.52]
+	n_0_2 -> n_1_3 [label=-0.34 color="#e94560" penwidth=0.67]
+	n_0_3 -> n_1_0 [label=-0.28 color="#e94560" penwidth=0.56]
+	n_0_3 -> n_1_1 [label="+0.31" color="#2ec4b6" penwidth=0.63]
+	n_0_3 -> n_1_2 [label=-0.27 color="#e94560" penwidth=0.54]
+	n_0_3 -> n_1_3 [label="+0.57" color="#2ec4b6" penwidth=1.14]
+	n_1_0 -> n_2_0 [label=-0.42 color="#e94560" penwidth=0.84]
+	n_1_1 -> n_2_0 [label=-0.43 color="#e94560" penwidth=0.86]
+	n_1_2 -> n_2_0 [label="+0.70" color="#2ec4b6" penwidth=1.4]
+	n_1_3 -> n_2_0 [label="+0.21" color="#2ec4b6" penwidth=0.42]
+}
